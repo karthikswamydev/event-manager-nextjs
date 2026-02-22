@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.shine-btn {
+  position: relative;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: #0f172a;
+  color: white;
+  font-weight: 600;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* shining border layer */
+.shine-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    #22c55e,
+    #3b82f6,
+    #22c55e,
+    transparent
+  );
+  background-size: 300% 300%;
+  animation: shineBorder 4s linear infinite;
+  z-index: -1;
+}
+
+/* inner background mask */
+.shine-btn::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: #0f172a;
+  border-radius: inherit;
+  z-index: -1;
+}
+
+@keyframes shineBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}

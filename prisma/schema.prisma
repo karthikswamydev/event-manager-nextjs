@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum EventType {
+  CONFERENCE
+  MUSIC_FESTIVAL
+  BOOK_FAIR
+  EXHIBITION
+  SPORTS
+  COMMUNITY
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now())
+  events    Event[]
+}
+
+model Event {
+  id          String     @id @default(cuid())
+  title       String
+  description String
+  date        DateTime
+  location    String
+  capacity    Int
+  type        EventType  @default(CONFERENCE)
+  createdAt   DateTime   @default(now())
+  createdBy   String
+  creator     User       @relation(fields: [createdBy], references: [id])
+  attendees   Attendee[]
+}
+
+model Attendee {
+  id              String   @id @default(cuid())
+  eventId         String
+  email           String
+  status          String   @default("registered")
+  ticketCount     Int      @default(1)
+  registrationDate DateTime @default(now())
+  createdAt       DateTime @default(now())
+  event           Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, email])
+}
